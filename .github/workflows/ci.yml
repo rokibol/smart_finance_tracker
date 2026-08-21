@@ -1,0 +1,35 @@
+name: Django CI
+
+on:
+  push:
+    branches: [ "main", "develop" ]
+  pull_request:
+    branches: [ "main", "develop" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python 3.11
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Run Linters (Flake8)
+      run: |
+        # সিনট্যাক্স এরর বা আনডিফাইন্ড ভ্যারিয়েবল চেক
+        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+        # বাকি কোড স্টাইল চেক
+        flake8 . --count --exit-zero --max-complexity=10 --max-line-length=119 --statistics
+
+    - name: Run Tests (Pytest)
+      run: |
+        pytest
