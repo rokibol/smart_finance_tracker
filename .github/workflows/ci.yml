@@ -31,6 +31,15 @@ jobs:
         # বাকি কোড স্টাইল চেক
         flake8 . --count --exit-zero --max-complexity=10 --max-line-length=119 --statistics
 
+    - name: Run Linters (Flake8)
+      run: |
+        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+        flake8 . --count --exit-zero --max-complexity=10 --max-line-length=119 --statistics
+
     - name: Run Tests (Pytest)
+      env:
+        DEBUG: "True"
+        SECRET_KEY: "django-insecure--%v*6e@8(^04#@q!8drd0c*9&ea40817)xdecqm288i@hni=h="
+        ALLOWED_HOSTS: "127.0.0.1,localhost"
       run: |
         pytest
